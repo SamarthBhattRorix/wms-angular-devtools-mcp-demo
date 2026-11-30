@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.summary {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.card.warning {
+  border-color: #f3c4c4;
+  background: #fff6f6;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+}
+
+.card strong {
+  font-size: 24px;
+}
+
+.search {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.count {
+  font-size: 13px;
+  color: #666;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #f7f7f7;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.badge.low {
+  background: #fde2e2;
+  color: #b42318;
+}
+
+.badge.ok {
+  background: #e3f6e8;
+  color: #1e7b34;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+}

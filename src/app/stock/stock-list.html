@@ -1,0 +1,57 @@
+<section class="summary">
+  <div class="card">
+    <span class="label">Total items</span>
+    <strong>{{ items().length }}</strong>
+  </div>
+  <div class="card warning">
+    <span class="label">Low stock</span>
+    <strong>{{ lowStockCount() }}</strong>
+  </div>
+</section>
+
+<input
+  class="search"
+  type="search"
+  placeholder="Search by SKU, name or bin..."
+  [value]="search()"
+  (input)="onSearch($event)"
+/>
+
+<p class="count">Showing {{ visible().length }} of {{ filtered().length }} items</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>SKU</th>
+      <th>Name</th>
+      <th>Bin</th>
+      <th>On hand</th>
+      <th>Allocated</th>
+      <th>Available</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of visible(); track item.sku) {
+      <tr>
+        <td>{{ item.sku }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.bin }}</td>
+        <td>{{ item.onHand }}</td>
+        <td>{{ item.allocated }}</td>
+        <td>{{ item.onHand - item.allocated }}</td>
+        <td>
+          @if (item.onHand - item.allocated < item.reorderLevel) {
+            <span class="badge low">Low stock</span>
+          } @else {
+            <span class="badge ok">OK</span>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="7" class="empty">No items found</td>
+      </tr>
+    }
+  </tbody>
+</table>
