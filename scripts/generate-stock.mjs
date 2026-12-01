@@ -1,7 +1,7 @@
 // Creates fake warehouse stock data for the demo. No real data.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const COUNT = 5000;
+const COUNT = 10000;
 const zones = ['A', 'B', 'C', 'D'];
 const products = ['Carton Box', 'Packing Tape', 'Shrink Wrap', 'Pallet Label', 'Bubble Wrap', 'Stretch Film', 'Zip Bag', 'Foam Sheet'];
 const sizes = ['Small', 'Medium', 'Large'];
