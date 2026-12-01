@@ -1,0 +1,12 @@
+.info {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  font-size: 14px;
+}
+
+.loading {
+  color: #888;
+}

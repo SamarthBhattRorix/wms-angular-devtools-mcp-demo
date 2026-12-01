@@ -1,0 +1,7 @@
+@if (warehouse(); as wh) {
+  <p class="info">
+    <strong>{{ wh.name }}</strong> · {{ wh.code }} · {{ wh.zones }} zones
+  </p>
+} @else {
+  <p class="info loading">Loading warehouse info...</p>
+}

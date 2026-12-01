@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { StockService } from './stock.service';
 import { StockItem } from './stock-item';
+import { StockService } from './stock.service';
 
 @Component({
   selector: 'app-stock-list',
@@ -17,13 +17,20 @@ export class StockList {
   // What the user typed in the search box
   protected readonly search = signal('');
 
-  // Items that match the search (by SKU, name or bin)
+  // Whether to show only low stock items
+  protected readonly lowStockOnly = signal(false);
+
+  // Items that match the search (by SKU, name or bin) and the low stock filter
   protected readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();
-    if (!term) {
-      return this.items();
+    let result = this.items();
+    if (this.lowStockOnly()) {
+      result = result.filter((item) => item.onHand < item.reorderLevel);
     }
-    return this.items().filter(
+    if (!term) {
+      return result;
+    }
+    return result.filter(
       (item) =>
         item.sku.toLowerCase().includes(term) ||
         item.name.toLowerCase().includes(term) ||
@@ -31,7 +38,7 @@ export class StockList {
     );
   });
 
-   // All matching items are shown on screen
+  // All matching items are shown on screen
   protected readonly visible = computed(() => this.filtered());
 
   // Items where available stock is below the reorder level
@@ -39,7 +46,7 @@ export class StockList {
     () => this.items().filter((item) => item.onHand - item.allocated < item.reorderLevel).length,
   );
 
-    // Share of this item's stock within its zone, as a percentage
+  // Share of this item's stock within its zone, as a percentage
   protected zoneShare(item: StockItem): number {
     const zoneTotal = this.items()
       .filter((i) => i.zone === item.zone)
@@ -49,5 +56,9 @@ export class StockList {
 
   protected onSearch(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onLowStockToggle(event: Event): void {
+    this.lowStockOnly.set((event.target as HTMLInputElement).checked);
   }
 }

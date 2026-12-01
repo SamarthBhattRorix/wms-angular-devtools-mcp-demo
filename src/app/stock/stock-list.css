@@ -31,7 +31,22 @@
   font-size: 24px;
 }
 
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
 .search {
+  flex: 1;
   width: 100%;
   padding: 10px 12px;
   font-size: 15px;

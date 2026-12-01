@@ -9,13 +9,19 @@
   </div>
 </section>
 
-<input
-  class="search"
-  type="search"
-  placeholder="Search by SKU, name or bin..."
-  [value]="search()"
-  (input)="onSearch($event)"
-/>
+<div class="filters">
+  <input
+    class="search"
+    type="search"
+    placeholder="Search by SKU, name or bin..."
+    [value]="search()"
+    (input)="onSearch($event)"
+  />
+  <label class="toggle">
+    <input type="checkbox" [checked]="lowStockOnly()" (change)="onLowStockToggle($event)" />
+    Show low stock only
+  </label>
+</div>
 
 <p class="count">Showing {{ visible().length }} of {{ filtered().length }} items</p>
 
