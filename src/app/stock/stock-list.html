@@ -28,6 +28,7 @@
       <th>On hand</th>
       <th>Allocated</th>
       <th>Available</th>
+            <th>Zone share</th>
       <th>Status</th>
     </tr>
   </thead>
@@ -40,6 +41,7 @@
         <td>{{ item.onHand }}</td>
         <td>{{ item.allocated }}</td>
         <td>{{ item.onHand - item.allocated }}</td>
+                <td>{{ zoneShare(item) }}%</td>
         <td>
           @if (item.onHand - item.allocated < item.reorderLevel) {
             <span class="badge low">Low stock</span>
@@ -50,7 +52,7 @@
       </tr>
     } @empty {
       <tr>
-        <td colspan="7" class="empty">No items found</td>
+        <td colspan="8" class="empty">No items found</td>
       </tr>
     }
   </tbody>

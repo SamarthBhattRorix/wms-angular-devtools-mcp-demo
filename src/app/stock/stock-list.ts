@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { StockService } from './stock.service';
+import { StockItem } from './stock-item';
 
 @Component({
   selector: 'app-stock-list',
@@ -30,13 +31,21 @@ export class StockList {
     );
   });
 
-  // Only the first 100 matches are shown on screen
-  protected readonly visible = computed(() => this.filtered().slice(0, 100));
+   // All matching items are shown on screen
+  protected readonly visible = computed(() => this.filtered());
 
   // Items where available stock is below the reorder level
   protected readonly lowStockCount = computed(
     () => this.items().filter((item) => item.onHand - item.allocated < item.reorderLevel).length,
   );
+
+    // Share of this item's stock within its zone, as a percentage
+  protected zoneShare(item: StockItem): number {
+    const zoneTotal = this.items()
+      .filter((i) => i.zone === item.zone)
+      .reduce((sum, i) => sum + i.onHand, 0);
+    return Math.round((item.onHand / zoneTotal) * 10000) / 100;
+  }
 
   protected onSearch(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);
