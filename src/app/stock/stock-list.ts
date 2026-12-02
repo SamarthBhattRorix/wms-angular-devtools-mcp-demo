@@ -25,7 +25,7 @@ export class StockList {
     const term = this.search().trim().toLowerCase();
     let result = this.items();
     if (this.lowStockOnly()) {
-      result = result.filter((item) => item.onHand < item.reorderLevel);
+      result = result.filter((item) => item.onHand - item.allocated < item.reorderLevel);
     }
     if (!term) {
       return result;
