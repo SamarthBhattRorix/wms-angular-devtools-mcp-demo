@@ -139,3 +139,7 @@ Users say the "Low stock" card shows 1902, but when they tick "Show low stock on
 - Review every code change before you commit it.
 
 ---
+
+## License
+
+MIT
